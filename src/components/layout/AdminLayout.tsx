@@ -1,5 +1,7 @@
+import { BrandLogo } from '@/components/layout/BrandLogo';
+import { roleLabel } from '@/utils/roleLabel';
 import React from 'react';
-import { Outlet, NavLink, useNavigate } from 'react-router-dom';
+import { Outlet, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import {
   Boxes,
@@ -14,6 +16,7 @@ import {
 export const AdminLayout: React.FC = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const handleLogout = async () => {
     await logout();
@@ -31,21 +34,15 @@ export const AdminLayout: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col md:flex-row">
       {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-slate-900/90 border-l border-slate-800/80 flex flex-col justify-between p-4 shrink-0">
+      <aside className="w-full md:w-64 bg-slate-900/90 border-l border-slate-800/80 flex flex-col justify-between p-3 sm:p-4 shrink-0">
         <div>
-          {/* Logo */}
-          <div className="flex items-center gap-3 px-3 py-4 mb-4 border-b border-slate-800/60">
-            <div className="w-10 h-10 bg-gradient-to-tr from-emerald-600 to-teal-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
-              <span className="text-white font-bold text-lg">مـ</span>
-            </div>
-            <div>
-              <h2 className="text-base font-bold text-white leading-tight">مَورِد Nova</h2>
-              <span className="text-[11px] text-emerald-400 font-medium">لوحة تحكم المسؤول</span>
-            </div>
+          <div className="flex items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-3">
+            <BrandLogo />
+            <span className="text-xs font-medium text-emerald-300">لوحة الإدارة</span>
           </div>
 
           {/* Nav Links */}
-          <nav className="space-y-1.5">
+          <nav aria-label="تنقل لوحة الإدارة" className="grid grid-cols-2 gap-1.5 md:grid-cols-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -56,7 +53,7 @@ export const AdminLayout: React.FC = () => {
                   className={({ isActive }) =>
                     `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
                       isActive
-                        ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/25'
+                        ? 'bg-emerald-400/15 text-emerald-200 ring-1 ring-inset ring-emerald-400/30'
                         : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
                     }`
                   }
@@ -83,7 +80,7 @@ export const AdminLayout: React.FC = () => {
                   {user?.phone}
                 </p>
                 <p className="text-[10px] text-emerald-400 flex items-center gap-1">
-                  <CheckCircle className="w-2.5 h-2.5" /> مدير النظام ({user?.role_name})
+                  <CheckCircle className="w-2.5 h-2.5" /> {roleLabel(user?.role_name)}
                 </p>
               </div>
             </div>
@@ -102,9 +99,9 @@ export const AdminLayout: React.FC = () => {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="h-16 bg-slate-900/60 backdrop-blur-md border-b border-slate-800/80 px-6 flex items-center justify-between sticky top-0 z-20">
+        <header className="h-16 bg-slate-900/60 backdrop-blur-md border-b border-slate-800/80 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20">
           <div className="text-xs text-slate-400 font-medium">
-            بوابة الإدارة المركزية — <span className="text-slate-200">Nova API v1</span>
+            <span className="text-sm font-semibold text-slate-100">{navItems.find((item) => item.path !== '/' && (pathname === item.path || pathname.startsWith(item.path + '/')))?.label ?? navItems[0].label}</span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -116,14 +113,11 @@ export const AdminLayout: React.FC = () => {
               <LogOut className="w-3.5 h-3.5" />
               <span>خروج</span>
             </button>
-            <span className="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700/50">
-              العربية (RTL)
-            </span>
           </div>
         </header>
 
         {/* Dynamic Outlet */}
-        <main className="flex-1 p-6 overflow-y-auto">
+        <main className="flex-1 min-w-0 p-3 sm:p-6">
           <Outlet />
         </main>
       </div>

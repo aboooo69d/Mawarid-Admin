@@ -1,3 +1,4 @@
+import { roleLabel } from '@/utils/roleLabel';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { usersApi } from '@/api/users.api';
@@ -267,7 +268,7 @@ export const UserDetailPage: React.FC = () => {
               <span className="text-slate-500 block mb-1">الدور (Role)</span>
               <span className="text-slate-200 font-semibold capitalize inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                {user.role_name || `#${user.role_id}`}
+                {roleLabel(user.role_name)}
               </span>
             </div>
             <div>

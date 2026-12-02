@@ -1,3 +1,4 @@
+import { roleLabel } from '@/utils/roleLabel';
 import React, { useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { API_BASE_URL } from '@/api/client';
@@ -38,7 +39,7 @@ export const SettingsPage: React.FC = () => {
           <span>الجلسة وإعدادات الاتصال (Session &amp; API)</span>
         </h1>
         <p className="text-xs md:text-sm text-slate-400 mt-1">
-          بيانات جلسة المسؤول الحالية المتصلة عبر كوكي `session` (HttpOnly) وإعدادات الربط مع Nova API.
+          بيانات جلسة المسؤول الحالية المتصلة عبر كوكي `session` (HttpOnly) وإعدادات الربط مع واجهة المنصة.
         </p>
       </div>
 
@@ -72,7 +73,7 @@ export const SettingsPage: React.FC = () => {
             <div>
               <span className="text-slate-500 block mb-1">الدور والصلاحية</span>
               <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold">
-                <CheckCircle2 className="w-3.5 h-3.5" /> {user.role_name}
+                <CheckCircle2 className="w-3.5 h-3.5" /> {roleLabel(user.role_name)}
               </span>
             </div>
             <div>

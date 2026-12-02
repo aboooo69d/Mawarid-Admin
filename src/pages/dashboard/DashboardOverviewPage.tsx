@@ -1,3 +1,4 @@
+import { roleLabel } from '@/utils/roleLabel';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usersApi } from '@/api/users.api';
@@ -141,7 +142,7 @@ export const DashboardOverviewPage: React.FC = () => {
             <Sparkles className="w-5 h-5 text-emerald-400" />
           </h1>
           <p className="text-xs md:text-sm text-slate-400 mt-1">
-            ملخص فوري لحالة تسجيلات المستخدمين، تصنيفات المزودين، والمخزون المتاح عبر Nova API.
+            ملخص فوري لحالة تسجيلات المستخدمين، تصنيفات المزودين، والمخزون المتاح.
           </p>
         </div>
 
@@ -255,7 +256,7 @@ export const DashboardOverviewPage: React.FC = () => {
                       </td>
                       <td className="px-5 py-4 text-xs capitalize">
                         <span className="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">
-                          {u.role_name || `#${u.role_id}`}
+                          {roleLabel(u.role_name)}
                         </span>
                       </td>
                       <td className="px-5 py-4 text-xs">

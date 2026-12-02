@@ -1,3 +1,4 @@
+import { roleLabel } from '@/utils/roleLabel';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usersApi } from '@/api/users.api';
@@ -242,7 +243,7 @@ export const UserDetailsModal: React.FC<UserDetailsModalProps> = ({
                   <span className="text-slate-500 block mb-1">الدور والصلاحية:</span>
                   <div className="text-slate-200 font-semibold capitalize flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                    <span>{user.role_name || `#${user.role_id}`}</span>
+                    <span>{roleLabel(user.role_name)}</span>
                   </div>
                 </div>
 

@@ -1,3 +1,4 @@
+import { BrandLogo } from '@/components/layout/BrandLogo';
 import React, { useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
@@ -19,7 +20,6 @@ import {
   EyeOff,
   Lock,
   Phone,
-  ShieldCheck,
 } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
@@ -110,16 +110,12 @@ export const LoginPage: React.FC = () => {
       <div className="absolute top-[-10%] right-[-5%] w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-[-10%] left-[-5%] w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-xl border border-slate-800/80 rounded-3xl shadow-2xl p-8 relative z-10">
+      <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-xl border border-slate-800/80 rounded-3xl shadow-2xl p-5 sm:p-8 relative z-10">
         {/* Header & Logo */}
         <div className="text-center mb-7">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-tr from-emerald-600 to-teal-500 rounded-2xl shadow-lg shadow-emerald-500/20 mb-3">
-            <ShieldCheck className="w-7 h-7 text-white" />
-          </div>
-          <h1 className="text-2xl font-bold text-white tracking-wide">منصة مَورِد Nova</h1>
-          <p className="text-xs text-slate-400 mt-1">
-            بوابة تسجيل دخول مسؤولي النظام (Admin Portal)
-          </p>
+          <BrandLogo stacked />
+          <h1 className="mt-5 text-xl font-bold text-white">تسجيل دخول المسؤول</h1>
+          <p className="mt-2 text-sm text-slate-400">لوحة إدارة منصة موارد</p>
         </div>
 
         {/* Error Alert */}
@@ -142,13 +138,15 @@ export const LoginPage: React.FC = () => {
           {/* Phone Field */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-semibold text-slate-300">
+              <label htmlFor="admin-phone" className="block text-xs font-semibold text-slate-300">
                 رقم الهاتف (مسؤول النظام)
               </label>
               <span className="text-[11px] text-slate-500">9 أرقام بدون +967</span>
             </div>
             <div className="relative">
               <input
+                id="admin-phone"
+                dir="ltr"
                 type="tel"
                 inputMode="numeric"
                 autoComplete="username"
@@ -157,7 +155,7 @@ export const LoginPage: React.FC = () => {
                 value={phone}
                 onChange={(e) => handlePhoneChange(e.target.value)}
                 disabled={isSubmitting}
-                className={`w-full bg-slate-950/70 border rounded-xl px-4 py-2.5 pl-10 text-white placeholder-slate-600 text-sm focus:outline-none transition-all text-left dir-ltr ${
+                className={`w-full bg-slate-950/70 border rounded-xl px-4 py-2.5 pl-10 text-white placeholder-slate-600 text-sm focus:outline-none transition-all text-left ${
                   fieldErrors.phone
                     ? 'border-red-500/80 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                     : 'border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500'
@@ -173,18 +171,20 @@ export const LoginPage: React.FC = () => {
           {/* Password Field */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-semibold text-slate-300">كلمة المرور</label>
+              <label htmlFor="admin-password" className="block text-xs font-semibold text-slate-300">كلمة المرور</label>
               <span className="text-[11px] text-slate-500">8 – 255 حرفاً</span>
             </div>
             <div className="relative">
               <input
+                id="admin-password"
+                dir="ltr"
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => handlePasswordChange(e.target.value)}
                 disabled={isSubmitting}
-                className={`w-full bg-slate-950/70 border rounded-xl px-4 py-2.5 pl-10 pr-10 text-white placeholder-slate-600 text-sm focus:outline-none transition-all text-left dir-ltr ${
+                className={`w-full bg-slate-950/70 border rounded-xl px-4 py-2.5 pl-10 pr-10 text-white placeholder-slate-600 text-sm focus:outline-none transition-all text-left ${
                   fieldErrors.password
                     ? 'border-red-500/80 focus:border-red-500 focus:ring-1 focus:ring-red-500'
                     : 'border-slate-800 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500'

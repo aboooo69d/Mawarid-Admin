@@ -1,3 +1,4 @@
+import { roleLabel } from '@/utils/roleLabel';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usersApi } from '@/api/users.api';
@@ -156,7 +157,7 @@ export const UsersManagementPage: React.FC = () => {
     const q = searchPhone.trim().toLowerCase();
     return (
       u.phone.includes(q) ||
-      (u.role_name && u.role_name.toLowerCase().includes(q)) ||
+      (u.role_name?.toLowerCase().includes(q) || roleLabel(u.role_name).includes(q)) ||
       u.id.toLowerCase().includes(q)
     );
   });
@@ -330,7 +331,7 @@ export const UsersManagementPage: React.FC = () => {
 
                       <td className="py-4 px-5 whitespace-nowrap">
                         <span className="px-2.5 py-1 rounded-lg text-xs bg-slate-800 text-slate-200 font-medium capitalize">
-                          {u.role_name || `#${u.role_id}`}
+                          {roleLabel(u.role_name)}
                         </span>
                       </td>
 
