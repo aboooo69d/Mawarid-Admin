@@ -84,7 +84,7 @@ export const LoginPage: React.FC = () => {
       const loggedUser = await login(phone, password, turnstileToken || undefined);
       if (!isAdminUser(loggedUser)) {
         await logout();
-        setError('غير مصرح لك بدخول لوحة التحكم — يجب أن يكون الحساب من نوع مسؤول نظام (Admin)');
+        setError('غير مصرح لك بدخول لوحة التحكم — يجب أن يكون الحساب من نوع مسؤول نظام');
         setTurnstileToken('');
         turnstileRef.current?.reset();
         return;
@@ -243,7 +243,7 @@ export const LoginPage: React.FC = () => {
         </form>
 
         <div className="mt-6 pt-4 border-t border-slate-800/80 text-center text-[11px] text-slate-500">
-          جلسات HttpOnly مشفرة ومحمية بـ Cloudflare Turnstile وصلاحيات Admin
+          الدخول متاح لحسابات مسؤولي النظام فقط
         </div>
       </div>
     </div>
